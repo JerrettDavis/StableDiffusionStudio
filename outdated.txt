@@ -1,60 +1,16 @@
 Discovering projects...
 Analyzing project(s)...
 Analyzing dependencies...
-» StableDiffusionStudio.Application.Tests
+» StableDiffusionStudio.Infrastructure
   [net11.0]
-  coverlet.collector  10.1.0 -> 10.1.1
-
-» StableDiffusionStudio.Domain.Tests
-  [net11.0]
-  coverlet.collector  10.1.0 -> 10.1.1
-
-» StableDiffusionStudio.E2E.Tests
-  [net11.0]
-  coverlet.collector    10.1.0 -> 10.1.1
-  Microsoft.Playwright  1.64.1 -> 1.65.1
-
-» StableDiffusionStudio.Infrastructure.Tests
-  [net11.0]
-  coverlet.collector  10.1.0 -> 10.1.1
-
-» StableDiffusionStudio.ServiceDefaults
-  [net11.0]
-  Microsoft.Extensions.Http.Resilience   11.0.0 -> 11.0.1
-  Microsoft.Extensions.ServiceDiscovery  11.0.0 -> 11.0.1
-
-» StableDiffusionStudio.Web
-  [net11.0]
-  MudBlazor  9.13.0 -> 9.14.0
-
-» StableDiffusionStudio.Web.Tests
-  [net11.0]
-  coverlet.collector  10.1.0 -> 10.1.1
-  MudBlazor           9.13.0 -> 9.14.0
+  Magick.NET-Q16-AnyCPU  15.1.0 -> 15.1.1
 
 Version color legend:
 <red>   : Major version update or pre-release version. Possible breaking changes.
 <yellow>: Minor version update. Backwards-compatible features added.
 <green> : Patch version update. Backwards-compatible bug fixes.
 
-Upgrading package coverlet.collector...
-Project StableDiffusionStudio.Application.Tests [net11.0] upgraded successfully
-Project StableDiffusionStudio.Domain.Tests [net11.0] upgraded successfully
-Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
-Project StableDiffusionStudio.Infrastructure.Tests [net11.0] upgraded successfully
-Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
+Upgrading package Magick.NET-Q16-AnyCPU...
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
 
-Upgrading package Microsoft.Playwright...
-Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
-
-Upgrading package Microsoft.Extensions.Http.Resilience...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package Microsoft.Extensions.ServiceDiscovery...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package MudBlazor...
-Project StableDiffusionStudio.Web [net11.0] upgraded successfully
-Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
-
-Elapsed: 00:01:41.6172851
+Elapsed: 00:01:05.3103425
