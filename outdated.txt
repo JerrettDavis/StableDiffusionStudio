@@ -1,47 +1,108 @@
 Discovering projects...
 Analyzing project(s)...
 Analyzing dependencies...
+» StableDiffusionStudio.Application
+  [net11.0]
+  Microsoft.Extensions.Logging.Abstractions  11.0.0 -> 11.0.1
+
 » StableDiffusionStudio.Application.Tests
   [net11.0]
-  xunit.runner.visualstudio  4.0.1 -> 4.0.2
+  Microsoft.Data.Sqlite                 11.0.0  -> 11.0.1 
+  Microsoft.EntityFrameworkCore.Sqlite  10.0.15 -> 10.0.16
+  Microsoft.NET.Test.Sdk                18.12.0 -> 18.13.0
 
 » StableDiffusionStudio.Domain.Tests
   [net11.0]
-  xunit.runner.visualstudio  4.0.1 -> 4.0.2
+  Microsoft.NET.Test.Sdk  18.12.0 -> 18.13.0
 
 » StableDiffusionStudio.E2E.Tests
   [net11.0]
-  Microsoft.Playwright       1.65.1 -> 1.65.2
-  xunit.runner.visualstudio  4.0.1  -> 4.0.2 
+  Microsoft.AspNetCore.Mvc.Testing  10.0.15 -> 10.0.16
+  Microsoft.NET.Test.Sdk            18.12.0 -> 18.13.0
+  Microsoft.Playwright              1.65.2  -> 1.66.0 
+
+» StableDiffusionStudio.Infrastructure
+  [net11.0]
+  Magick.NET-Q16-AnyCPU                                       15.1.1  -> 15.1.2 
+  Microsoft.EntityFrameworkCore.Design                        10.0.15 -> 10.0.16
+  Microsoft.EntityFrameworkCore.Sqlite                        10.0.15 -> 10.0.16
+  Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions  11.0.0  -> 11.0.1 
+  Microsoft.Extensions.Hosting.Abstractions                   11.0.0  -> 11.0.1 
 
 » StableDiffusionStudio.Infrastructure.Tests
   [net11.0]
-  xunit.runner.visualstudio  4.0.1 -> 4.0.2
+  Microsoft.EntityFrameworkCore.Sqlite  10.0.15 -> 10.0.16
+  Microsoft.NET.Test.Sdk                18.12.0 -> 18.13.0
+
+» StableDiffusionStudio.ServiceDefaults
+  [net11.0]
+  Microsoft.Extensions.Http.Resilience   11.0.1 -> 11.1.0
+  Microsoft.Extensions.ServiceDiscovery  11.0.1 -> 11.1.0
 
 » StableDiffusionStudio.Web
   [net11.0]
-  ModelContextProtocol.AspNetCore  2.4.0 -> 2.4.1
+  Microsoft.AspNetCore.SignalR.Client   11.0.0  -> 11.0.1 
+  Microsoft.EntityFrameworkCore.Design  10.0.15 -> 10.0.16
+  MudBlazor                             9.14.0  -> 9.15.0 
 
 » StableDiffusionStudio.Web.Tests
   [net11.0]
-  xunit.runner.visualstudio  4.0.1 -> 4.0.2
+  Microsoft.NET.Test.Sdk  18.12.0 -> 18.13.0
+  MudBlazor               9.14.0  -> 9.15.0 
 
 Version color legend:
 <red>   : Major version update or pre-release version. Possible breaking changes.
 <yellow>: Minor version update. Backwards-compatible features added.
 <green> : Patch version update. Backwards-compatible bug fixes.
 
-Upgrading package xunit.runner.visualstudio...
+Upgrading package Microsoft.Extensions.Logging.Abstractions...
+Project StableDiffusionStudio.Application [net11.0] upgraded successfully
+
+Upgrading package Microsoft.Data.Sqlite...
+Project StableDiffusionStudio.Application.Tests [net11.0] upgraded successfully
+
+Upgrading package Microsoft.EntityFrameworkCore.Sqlite...
+Project StableDiffusionStudio.Application.Tests [net11.0] upgraded successfully
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
+Project StableDiffusionStudio.Infrastructure.Tests [net11.0] upgraded successfully
+
+Upgrading package Microsoft.NET.Test.Sdk...
 Project StableDiffusionStudio.Application.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.Domain.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.Infrastructure.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
 
+Upgrading package Microsoft.AspNetCore.Mvc.Testing...
+Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
+
 Upgrading package Microsoft.Playwright...
 Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
 
-Upgrading package ModelContextProtocol.AspNetCore...
+Upgrading package Magick.NET-Q16-AnyCPU...
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
+
+Upgrading package Microsoft.EntityFrameworkCore.Design...
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
 Project StableDiffusionStudio.Web [net11.0] upgraded successfully
 
-Elapsed: 00:00:59.9770702
+Upgrading package Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions...
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
+
+Upgrading package Microsoft.Extensions.Hosting.Abstractions...
+Project StableDiffusionStudio.Infrastructure [net11.0] upgraded successfully
+
+Upgrading package Microsoft.Extensions.Http.Resilience...
+Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
+
+Upgrading package Microsoft.Extensions.ServiceDiscovery...
+Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
+
+Upgrading package Microsoft.AspNetCore.SignalR.Client...
+Project StableDiffusionStudio.Web [net11.0] upgraded successfully
+
+Upgrading package MudBlazor...
+Project StableDiffusionStudio.Web [net11.0] upgraded successfully
+Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
+
+Elapsed: 00:01:58.3410830
