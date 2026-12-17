@@ -61,12 +61,9 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         await channel.Writer.WriteAsync(job.Id);
-        await Task.Delay(300);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         handlerExecuted.Should().BeTrue();
 
@@ -95,12 +92,9 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         await channel.Writer.WriteAsync(job.Id);
-        await Task.Delay(500);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         await using var verifyCtx = new AppDbContext(_dbOptions);
         var failed = await verifyCtx.JobRecords.FindAsync(job.Id);
@@ -123,12 +117,9 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         await channel.Writer.WriteAsync(job.Id);
-        await Task.Delay(300);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         await using var verifyCtx = new AppDbContext(_dbOptions);
         var failed = await verifyCtx.JobRecords.FindAsync(job.Id);
@@ -147,15 +138,11 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
 
         // Write a non-existent job ID - should not throw
         await channel.Writer.WriteAsync(Guid.NewGuid());
-        await Task.Delay(300);
-
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
         // If we get here without exception, the test passes
     }
 
@@ -193,13 +180,10 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         await channel.Writer.WriteAsync(failJob.Id);
         await channel.Writer.WriteAsync(goodJob.Id);
-        await Task.Delay(500);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         executionOrder.Should().Contain("failing");
         executionOrder.Should().Contain("good");
@@ -224,12 +208,9 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         await channel.Writer.WriteAsync(job.Id);
-        await Task.Delay(300);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         await using var verifyCtx = new AppDbContext(_dbOptions);
         var completed = await verifyCtx.JobRecords.FindAsync(job.Id);
@@ -261,13 +242,10 @@ public class BackgroundJobProcessorTests : IDisposable
             sp.GetRequiredService<IServiceScopeFactory>(),
             sp.GetRequiredService<ILogger<BackgroundJobProcessor>>());
 
-        using var cts = new CancellationTokenSource();
-        await processor.StartAsync(cts.Token);
+        await processor.StartAsync(CancellationToken.None);
         foreach (var job in jobs)
             await channel.Writer.WriteAsync(job.Id);
-        await Task.Delay(500);
-        cts.Cancel();
-        try { await processor.StopAsync(CancellationToken.None); } catch (OperationCanceledException) { }
+        await CompleteProcessingAsync(channel, processor);
 
         count.Should().Be(3);
 
@@ -277,6 +255,14 @@ public class BackgroundJobProcessorTests : IDisposable
             var completed = await verifyCtx.JobRecords.FindAsync(job.Id);
             completed!.Status.Should().Be(JobStatus.Completed);
         }
+    }
+
+    private static async Task CompleteProcessingAsync(JobChannel channel, BackgroundJobProcessor processor)
+    {
+        channel.Writer.Complete();
+        await (processor.ExecuteTask ?? throw new InvalidOperationException("Processor did not start."))
+            .WaitAsync(TimeSpan.FromSeconds(30));
+        await processor.StopAsync(CancellationToken.None);
     }
 
     private class TestJobHandler : IJobHandler
