@@ -49,8 +49,8 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: 'deps: update NuGet packages to latest versions'
-          title: 'deps: Update NuGet packages to latest versions'
+          commit-message: 'chore(deps): update NuGet packages to latest versions'
+          title: 'chore(deps): update NuGet packages to latest versions'
           body: |
             ## NuGet Package Updates
 

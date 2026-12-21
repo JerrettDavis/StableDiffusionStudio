@@ -12,8 +12,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
-    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
-    <PackageReference Include="MudBlazor" Version="9.15.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageReference Include="MudBlazor" Version="9.16.0" />
   </ItemGroup>
 
   <PropertyGroup>
