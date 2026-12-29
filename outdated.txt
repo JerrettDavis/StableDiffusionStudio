@@ -3,38 +3,29 @@ Analyzing project(s)...
 Analyzing dependencies...
 » StableDiffusionStudio.Application.Tests
   [net11.0]
-  FluentAssertions  8.11.0 -> 8.12.0
+  FluentAssertions  8.12.0 -> 8.12.1
 
 » StableDiffusionStudio.Domain.Tests
   [net11.0]
-  FluentAssertions  8.11.0 -> 8.12.0
+  FluentAssertions  8.12.0 -> 8.12.1
 
 » StableDiffusionStudio.E2E.Tests
   [net11.0]
-  FluentAssertions      8.11.0 -> 8.12.0
-  Microsoft.Playwright  1.66.0 -> 1.66.1
+  FluentAssertions  8.12.0 -> 8.12.1
 
 » StableDiffusionStudio.Infrastructure.Tests
   [net11.0]
-  FluentAssertions  8.11.0 -> 8.12.0
-
-» StableDiffusionStudio.ServiceDefaults
-  [net11.0]
-  OpenTelemetry.Exporter.OpenTelemetryProtocol  1.21.0 -> 1.22.0
-  OpenTelemetry.Extensions.Hosting              1.21.0 -> 1.22.0
-  OpenTelemetry.Instrumentation.AspNetCore      1.21.0 -> 1.22.0
-  OpenTelemetry.Instrumentation.Http            1.21.0 -> 1.22.0
-  OpenTelemetry.Instrumentation.Runtime         1.21.0 -> 1.22.0
+  FluentAssertions  8.12.0 -> 8.12.1
 
 » StableDiffusionStudio.Web
   [net11.0]
-  ModelContextProtocol.AspNetCore  2.4.1  -> 2.5.0 
-  MudBlazor                        9.15.0 -> 9.16.0
+  MudBlazor  9.16.0 -> 9.17.0
 
 » StableDiffusionStudio.Web.Tests
   [net11.0]
-  FluentAssertions  8.11.0 -> 8.12.0
-  MudBlazor         9.15.0 -> 9.16.0
+  bunit             2.15.2 -> 2.16.3
+  FluentAssertions  8.12.0 -> 8.12.1
+  MudBlazor         9.16.0 -> 9.17.0
 
 Version color legend:
 <red>   : Major version update or pre-release version. Possible breaking changes.
@@ -48,29 +39,11 @@ Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.Infrastructure.Tests [net11.0] upgraded successfully
 Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
 
-Upgrading package Microsoft.Playwright...
-Project StableDiffusionStudio.E2E.Tests [net11.0] upgraded successfully
-
-Upgrading package OpenTelemetry.Exporter.OpenTelemetryProtocol...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package OpenTelemetry.Extensions.Hosting...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package OpenTelemetry.Instrumentation.AspNetCore...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package OpenTelemetry.Instrumentation.Http...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package OpenTelemetry.Instrumentation.Runtime...
-Project StableDiffusionStudio.ServiceDefaults [net11.0] upgraded successfully
-
-Upgrading package ModelContextProtocol.AspNetCore...
-Project StableDiffusionStudio.Web [net11.0] upgraded successfully
-
 Upgrading package MudBlazor...
 Project StableDiffusionStudio.Web [net11.0] upgraded successfully
 Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
 
-Elapsed: 00:01:25.0137158
+Upgrading package bunit...
+Project StableDiffusionStudio.Web.Tests [net11.0] upgraded successfully
+
+Elapsed: 00:01:17.2375683

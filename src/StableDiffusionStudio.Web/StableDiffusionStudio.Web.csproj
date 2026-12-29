@@ -13,7 +13,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
-    <PackageReference Include="MudBlazor" Version="9.16.0" />
+    <PackageReference Include="MudBlazor" Version="9.17.0" />
   </ItemGroup>
 
   <PropertyGroup>
